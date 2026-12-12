@@ -1,0 +1,363 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.light {
+  --bg-canvas: #F8F9FB;
+  --bg-subtle: #F1F3F6;
+  --bg-silver: #E9EDF1;
+  --surface-glass: rgba(255, 255, 255, 0.80);
+  --surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --surface-hover: rgba(241, 243, 246, 0.85);
+  --border-glass: #E3E7EC;
+  --border-strong: #DDE3E9;
+  --text-primary: #20252B;
+  --text-secondary: #737D89;
+  --text-muted: #A0A8B2;
+  --accent-primary: #343A40;
+  --accent-cyan: #B8E8F2;
+  --accent-lavender: #D5C9F5;
+  --accent-pink: #F2D5E5;
+  --accent-champagne: #EBDCC4;
+  --accent-opal: #C7E3EE;
+  --shadow-card: 0 10px 36px -12px rgba(32, 37, 43, 0.08), 0 1px 2px rgba(32, 37, 43, 0.04);
+}
+
+html.dark {
+  --bg-canvas: #111318;
+  --bg-subtle: #161922;
+  --bg-silver: #1C202B;
+  --surface-glass: rgba(24, 28, 37, 0.78);
+  --surface-glass-strong: rgba(28, 33, 43, 0.92);
+  --surface-hover: rgba(38, 44, 57, 0.82);
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #F1F3F6;
+  --text-secondary: #A6B0BD;
+  --text-muted: #727C8A;
+  --accent-primary: #E9EDF1;
+  --accent-cyan: #B8E8F2;
+  --accent-lavender: #D5C9F5;
+  --accent-pink: #F2D5E5;
+  --accent-champagne: #EBDCC4;
+  --accent-opal: #C7E3EE;
+  --shadow-card: 0 14px 40px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 220ms ease, color 220ms ease;
+    letter-spacing: -0.01em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+}
+
+/* Pearl Iridescent Ambient Backdrop */
+.iridescent-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(at 12% 8%, rgba(184, 232, 242, 0.34) 0px, transparent 42%),
+    radial-gradient(at 88% 12%, rgba(213, 201, 245, 0.34) 0px, transparent 44%),
+    radial-gradient(at 78% 82%, rgba(242, 213, 229, 0.25) 0px, transparent 45%),
+    radial-gradient(at 16% 85%, rgba(235, 220, 196, 0.22) 0px, transparent 42%);
+  background-attachment: fixed;
+}
+
+html.dark .iridescent-backdrop {
+  background-color: #111318;
+  background-image:
+    radial-gradient(at 14% 10%, rgba(184, 232, 242, 0.11) 0px, transparent 46%),
+    radial-gradient(at 86% 12%, rgba(213, 201, 245, 0.12) 0px, transparent 46%),
+    radial-gradient(at 76% 85%, rgba(242, 213, 229, 0.07) 0px, transparent 46%),
+    radial-gradient(at 18% 86%, rgba(235, 220, 196, 0.06) 0px, transparent 42%);
+}
+
+/* Reusable Glassmorphism Primitives */
+.glass-panel {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-panel-strong {
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.iridescent-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(199, 227, 238, 0.42) 38%,
+    rgba(213, 201, 245, 0.42) 72%,
+    rgba(242, 213, 229, 0.35) 100%
+  );
+}
+
+html.dark .iridescent-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 35, 48, 0.9) 0%,
+    rgba(184, 232, 242, 0.13) 40%,
+    rgba(213, 201, 245, 0.14) 75%,
+    rgba(242, 213, 229, 0.1) 100%
+  );
+}
+
+.btn-pearl-primary {
+  background-color: #343A40;
+  color: #FFFFFF;
+  border-radius: 14px;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 6px 18px -6px rgba(32, 37, 43, 0.28);
+}
+
+.btn-pearl-primary:hover:not(:disabled) {
+  background-color: #20252B;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(32, 37, 43, 0.35);
+}
+
+html.dark .btn-pearl-primary {
+  background: linear-gradient(135deg, #C7E3EE 0%, #D5C9F5 100%);
+  color: #161922;
+  box-shadow: 0 8px 22px -6px rgba(184, 232, 242, 0.25);
+}
+
+html.dark .btn-pearl-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.btn-pearl-secondary {
+  background: var(--surface-glass-strong);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.btn-pearl-secondary:hover:not(:disabled) {
+  border-color: #C7E3EE;
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.pearl-input {
+  background: var(--surface-glass-strong);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.pearl-input:focus {
+  border-color: #83B8D1;
+  box-shadow: 0 0 0 3px rgba(213, 201, 245, 0.35);
+  outline: none;
+}
+
+@keyframes floatOrbSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-orb-slow {
+  animation: floatOrbSlow 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-slow,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* React Flow Pearl & Charcoal Controls */
+.react-flow__controls {
+  background: var(--surface-glass-strong) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 0.85rem !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-glass) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(199, 227, 238, 0.25) !important;
+  color: #343A40 !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.react-flow__minimap {
+  background: var(--surface-glass-strong) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 0.85rem !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* =====================================================================
+   Seamless Iridescent Light & Charcoal Glass Compatibility Layer
+   Ensures all legacy utility classes across workbench & subpanels match
+   ===================================================================== */
+html.light .bg-slate-950,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/85,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/75,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/40 {
+  background-color: #F1F3F6 !important;
+}
+
+html.light .bg-slate-900,
+html.light .bg-slate-900\/95,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/75,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40 {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(16px);
+}
+
+html.light .bg-slate-800,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/70,
+html.light .bg-slate-800\/60 {
+  background-color: #E9EDF1 !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/70,
+html.light .border-slate-700,
+html.light .border-slate-700\/90,
+html.light .border-slate-700\/80 {
+  border-color: #E3E7EC !important;
+}
+
+html.light .text-white,
+html.light .text-slate-100,
+html.light .text-slate-200 {
+  color: #20252B !important;
+}
+
+html.light .text-slate-300,
+html.light .text-slate-400 {
+  color: #737D89 !important;
+}
+
+html.light .text-slate-500 {
+  color: #A0A8B2 !important;
+}
+
+/* Preserve white/dark legibility inside solid tinted buttons in Light Mode */
+html.light .bg-rose-500.text-white,
+html.light .bg-rose-600.text-white,
+html.light .bg-cyan-500.text-white,
+html.light .btn-pearl-primary,
+html.light .btn-pearl-primary * {
+  color: #FFFFFF !important;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #2C7A94 !important;
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #2F8573 !important;
+}
+
+html.light .text-violet-300,
+html.light .text-violet-400 {
+  color: #6B53A6 !important;
+}
+
+html.light .text-amber-200,
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #9A6B25 !important;
+}
+
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-400 {
+  color: #B44956 !important;
+}
+
+html.light .text-sky-300,
+html.light .text-sky-400 {
+  color: #2B6E94 !important;
+}
+
+/* Elevated Charcoal Glass Dark Theme Refinement */
+html.dark .bg-slate-950 {
+  background-color: #111318 !important;
+}
+
+html.dark .bg-slate-950\/85,
+html.dark .bg-slate-950\/80,
+html.dark .bg-slate-950\/75,
+html.dark .bg-slate-950\/70,
+html.dark .bg-slate-950\/60 {
+  background-color: rgba(17, 19, 24, 0.78) !important;
+}
+
+html.dark .bg-slate-900,
+html.dark .bg-slate-900\/95,
+html.dark .bg-slate-900\/90,
+html.dark .bg-slate-900\/80,
+html.dark .bg-slate-900\/75,
+html.dark .bg-slate-900\/70,
+html.dark .bg-slate-900\/60 {
+  background-color: rgba(24, 28, 37, 0.78) !important;
+  backdrop-filter: blur(18px);
+}
+
+html.dark .border-slate-800,
+html.dark .border-slate-800\/80,
+html.dark .border-slate-800\/70,
+html.dark .border-slate-700\/80 {
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
