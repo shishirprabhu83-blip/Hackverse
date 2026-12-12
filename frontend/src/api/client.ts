@@ -148,6 +148,13 @@ export function extractApiErrorMessage(err: unknown): string {
       return data.detail;
     }
 
+    if (
+      (err.response?.status === 404 || err.response?.status === 405) &&
+      typeof err.response?.data === "string"
+    ) {
+      return "FastAPI backend is not connected at this URL. Host the backend API and set VITE_API_BASE_URL to enable login, simulation, and AI features.";
+    }
+
     if (err.code === "ERR_NETWORK") {
       return "Unable to reach the FastAPI backend. Ensure the API server is running and CORS is configured.";
     }

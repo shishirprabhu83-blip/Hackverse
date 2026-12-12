@@ -20,7 +20,7 @@ export const App: React.FC = () => {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <AgentProvider>
             <Routes>
               <Route path="/" element={<LandingPage />} />

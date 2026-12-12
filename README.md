@@ -184,6 +184,11 @@ Never place API keys in frontend code, `VITE_*` variables, logs, or committed `.
 
 ## Production Deployment Checklist
 
+- **GitHub Pages (Frontend Static Website):**
+  - `.github/workflows/deploy-pages.yml` builds and publishes `frontend/dist` for GitHub Pages (`VITE_BASE_PATH=/Hackverse/`, SPA `404.html` fallback).
+  - In GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**.
+  - Because GitHub Pages hosts static frontend files only and cannot run Python/FastAPI, PostgreSQL, or hold private backend API keys, deploy the `backend/` Docker service separately (e.g., Render, Railway, Fly.io, Cloud Run, or a VPS) with `CORS_ORIGINS` including your `https://<username>.github.io` origin.
+  - Then add Repository Variable `VITE_API_BASE_URL` (e.g., `https://your-backend-host.example.com/api/v1`) in **Settings → Secrets and variables → Actions → Variables** and re-run the **Deploy Frontend to GitHub Pages** workflow.
 - **Secrets:** Set a cryptographically random `JWT_SECRET_KEY` (at least 32 characters), `POSTGRES_PASSWORD`, and `GEMINI_API_KEY` via your secret manager or untracked `.env`.
 - **Database:** Use managed PostgreSQL (RDS, Cloud SQL, Supabase, etc.) or persistent volume backups, and run `alembic upgrade head` on release.
 - **TLS / Reverse Proxy:** Terminate HTTPS in front of Nginx/load balancer and restrict `CORS_ORIGINS` in `backend/.env` to your deployed frontend origin(s).
